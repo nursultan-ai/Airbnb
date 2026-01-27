@@ -1,20 +1,20 @@
 version: '3'
 
 services:
-  django:
+  web:
     build: .
     command: >
       bash -c "./manage.py collectstatic --noinput && ./manage.py makemigrations && ./manage.py migrate && gunicorn -b 0.0.0.0:8000 mysite.wsgi:application"
     volumes:
-      - .:/store_app
-      - static_volume:/store_app/static
-      - media_volume:/store_app/media
+      - .:/app
+      - static_volume:/app/static
+      - media_volume:/app/media
     ports:
       - "8000:8000"
     depends_on:
-      - postgres_db
+      - db
 
-  postgres_db:
+  db:
     image: postgres:17
     restart: always
     environment:
@@ -29,10 +29,10 @@ services:
     ports:
       - "80:80"
     volumes:
-      - static_volume:/store_app/static
-      - media_volume:/store_app/media
+      - static_volume:/app/static
+      - media_volume:/app/media
     depends_on:
-      - django
+      - web
 
 volumes:
   postgres_data:
