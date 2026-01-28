@@ -12,7 +12,7 @@ from rest_framework_simplejwt.views import TokenRefreshView
 
 schema_view = get_schema_view(
     openapi.Info(
-        title="Kutman",
+        title="Airbnb",
         default_version='v1',),
     public=True,
     permission_classes=(permissions.AllowAny,),
